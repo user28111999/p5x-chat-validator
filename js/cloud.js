@@ -9,7 +9,11 @@ function cloudReady() {
   $('refresh-cloud').disabled = !connected;
   $('submit-cloud-report').disabled = !connected || !signedIn;
   $('submit-cloud-keyword').disabled = !connected || !signedIn;
-  $('cloud-label').textContent = CLOUD.loaded ? (signedIn ? 'Community · signed in': 'Community · online'):(CLOUD.configured ? 'Community · offline fallback': 'Community · not configured');
+  // The header can omit this optional connection-status badge.
+  const cloudLabel = $('cloud-label');
+  if (cloudLabel) {
+    cloudLabel.textContent = CLOUD.loaded ? (signedIn ? 'Community · signed in': 'Community · online'):(CLOUD.configured ? 'Community · offline fallback': 'Community · not configured');
+  }
   if (CLOUD.loaded) $('cloud-count').textContent = CLOUD.reports.length + ' approved online reports · ' + CLOUD.keywords.length + ' approved online keywords' + (signedIn ? ' · ' + CLOUD.pending + ' pending reports · ' + CLOUD.pendingKeywords + ' pending keywords': '') + '.';
 }
 let cloudGeneration = 0;
