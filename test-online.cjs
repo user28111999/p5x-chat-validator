@@ -120,7 +120,8 @@ const sandbox = {
   window: win,
   document: {
     getElementById: id => {
-      assert(els.has(id), id);
+      if (id === 'cloud-label' && !els.has(id)) return null;
+    assert(els.has(id), id);
       return els.get(id);
     },
     createElement: t => new El(t),
@@ -133,6 +134,8 @@ const sandbox = {
   Blob,
   setTimeout:() => 0
 };
+// Regression: the connection-status badge is optional.
+els.delete('cloud-label');
 loadApp(sandbox);
 const run = s => vm.runInContext(s, sandbox), val = id => els.get(id).textContent;
 (async () => {
