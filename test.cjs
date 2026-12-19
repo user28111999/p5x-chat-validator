@@ -53,6 +53,7 @@ els.get('platform').value = 'Unspecified';
 const storage = new Map();
 const doc = {
   getElementById: id => {
+    if (id === 'cloud-label' && !els.has(id)) return null;
     assert(els.has(id), 'Unknown element ' + id);
     return els.get(id);
   },
