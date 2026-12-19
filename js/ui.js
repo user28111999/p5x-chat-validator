@@ -29,7 +29,7 @@ function renderModelFit() {
   trialTable.append(trialHead);
   for (const [phrase, result, confound] of tests) {
     const row = node('tr'), pred = boundedSegaRanges(phrase, [6, 6, 5]).length ? 'blocked': 'not detected';
-    row.append(node('td', phrase, 'phrase'), node('td', result === 'blocked' ? 'Blocked': 'Accepted'), node('td', pred), node('td', confound || (phrase === '$egea' ? 'Unexplained by SEGA models': 'No specific alternative established')));
+    row.append(node('td', phrase, 'chip blocked'), node('td', result === 'blocked' ? 'Blocked': 'Accepted'), node('td', pred), node('td', confound || (phrase === '$egea' ? 'Unexplained by SEGA models': 'No specific alternative established')));
     trialBody.append(row);
   }
   trialTable.append(trialBody);

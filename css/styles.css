@@ -7,7 +7,7 @@
   --text: #f4f6fb;
   --accent: #89e1d2;
   --danger: #ff8c91;
-  --warn: #ffd17e;
+  --warn: #ff8c91;
   --pad: 24px;
 }
 
@@ -305,6 +305,15 @@ textarea {
   margin: 9px 0 12px;
 }
 
+.logo {
+  width: 67px;
+  height: auto;
+}
+
+.title {
+  font-size: 26px;
+}
+
 .highlight mark {
   background: #6a4b28;
   color: #fff4db;
@@ -349,8 +358,7 @@ textarea {
 }
 
 .chip.reported,.chip.blocked {
-  background: #3e2931;
-  color: var(--danger);
+  color: var(--warn);
 }
 
 .chip.passed {
