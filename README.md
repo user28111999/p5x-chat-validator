@@ -4,10 +4,30 @@ Unofficial community diagnostic for innocent-message censorship in Persona 5: Th
 
 ## Architecture
 
-- **GitHub Pages**: static `index.html` and `config.js`.
+- **GitHub Pages**: static markup, an external stylesheet, separate JavaScript files, and public `config.js`.
 - **Supabase Postgres & Auth**: shared approved player reports, keywords, rule notes and rule trials.
 - **Offline fallback**: bundled evidence and local reports remain usable if the database is unconfigured or unavailable. Local reports are not automatically uploaded.
 - **Review queue**: authenticated contributors explicitly submit pending reports/keywords. Visitors see approved records only. Curators review pending rows via Supabase Dashboard.
+
+## Source layout
+
+```text
+index.html             Page markup and dialogs
+css/styles.css         Layout, component styling and responsive rules
+config.js              Public Supabase connection settings
+js/data.js             Built-in evidence, keywords and hypotheses
+js/matcher.js          Normalization, regex matching and model scoring
+js/storage.js          Local persistence, report/keyword state and validation
+js/ui.js               Rendering and dialog helpers
+js/cloud.js            Supabase data sync, auth and online submissions
+js/app.js              Local interactions, import/export and startup
+supabase/schema.sql    Database schema, policies and seed data
+tests/load-app.cjs     Browser-order script loader for Node tests
+test.cjs               Local validator regression tests
+test-online.cjs        Simulated cloud integration tests
+```
+
+The scripts load in the order listed in `index.html`. They are classic browser scripts rather than ES modules so the folder still works when opened directly from disk. No bundler or build step is required.
 
 ## Deployment
 
