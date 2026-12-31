@@ -81,10 +81,10 @@ function boundedSegaRanges(text, maxGap = 6) {
 }
 
 function excludedGapRanges(text) {
-  // Experimental only: literal A/Z excluded in S–E, S in E–G, S/E in G–A.
+  // Experimental only: A–Z letters allowed in S–E; S excluded in E–G, S/E in G–A.
   // Limits are provisional; this rule is NOT the primary live detector.
   const r = mapped(text, false), out = [];
-  const re = /s[^az\r\n\u2028\u2029]{0,6}?e[^s\r\n\u2028\u2029]{0,6}?g[^se\r\n\u2028\u2029]{0,5}?a/gu;
+  const re = /s[a-z]{0,6}?e[^s\r\n\u2028\u2029]{0,6}?g[^se\r\n\u2028\u2029]{0,5}?a/gu;
   for (const m of r.out.matchAll(re)) {
     const i = m.index, j = i + m[0].length;
     out.push({ start: r.indices[i].start, end: r.indices[j - 1].end });
@@ -100,7 +100,7 @@ const SEGA_MODELS = [
   ['At most five characters per gap', s => boundedSegaRanges(s, 5).length > 0],
   ['At most six characters per gap', s => boundedSegaRanges(s, 6).length > 0],
   ['Provisional limits 6 / 6 / 5', s => boundedSegaRanges(s, [6, 6, 5]).length > 0],
-  ['Provisional exclusions A/Z · S · S/E', s => excludedGapRanges(s).length > 0]
+  ['Provisional classes A–Z · not S · not S/E', s => excludedGapRanges(s).length > 0]
 ];
 
 function currentTests() {
