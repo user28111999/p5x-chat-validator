@@ -270,7 +270,7 @@ insert into public.p5x_matching_rules (id,name,description,parameters) values
 ('gap5','Five-character gap','Symmetric bounded gap; original model.','{"max_gaps": [5, 5, 5]}'),
 ('gap6','Six-character gap','Symmetric bounded gap; original model.','{"max_gaps": [6, 6, 6]}'),
 ('gap665','Provisional independent lengths','Current detection hypothesis: 6 / 6 / 5; only the last gap has peer support.','{"max_gaps": [6, 6, 5]}'),
-('exclusions','Provisional gap character exclusions','A and Z are literal excluded letters in gap 1, S in gap 2, S and E in gap 3. This is a separate, unverified comparison model.','{"max_gaps": [6, 6, 5], "exclude": ["az", "s", "se"]}'),
+('exclusions','Provisional gap character classes','Clarified 31 Dec 2026: A-Z means the entire alphabet in gap 1, S excluded in gap 2, S and E excluded in gap 3. Separate unverified comparator; whitespace and punctuation handling unresolved.','{"max_gaps": [6, 6, 5], "allow": ["a-z", null, null], "exclude": [null, "s", "se"]}'),
 ('peer','Second-player aggregate evidence','Peer reported one through five E insertions still blocked in G-to-A gap; six accepted. Other gap rules and weighting remain unresolved.','{"aggregate_observation": true}')
 on conflict(id) do nothing;
 insert into public.p5x_rule_tests (id,phrase,result,confound,position) values
