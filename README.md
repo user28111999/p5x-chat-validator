@@ -61,7 +61,7 @@ No approval powers or contributor IDs are exposed to ordinary users. Authenticat
 - 22 individually reported outcomes (including accepted controls), 136 reference/nominated keywords, 13 SEGA-focused trials.
 - The keyword list is marked Reported blocked in bulk at the user's request; a bulk designation is not an individual test.
 - Maximum gap hypotheses are provisional: 6 / 6 / 5 and 5 / 5 / 5 fit 12 of 13 original trials. The G→A five-character limit has peer support.
-- Literal forbidden characters per gap were reported as A/Z, S, and S/E. The corresponding exclusion model is kept as a separate comparator; it fits 11 of the 13 original trials. The primary detector remains the better-fitting bounded-gap model.
+- On 31 Dec 2026, the tester clarified the first gap permits A–Z (the entire alphabet), not that A and Z are excluded. The experimental comparator allows letters in the first gap, excludes S in the second, and excludes S/E in the third, using the provisional 6 / 6 / 5 limits. With normal non-compacted matching it fits 10 of 13 original trials (9 of 11 without confounds). Whitespace and punctuation handling remain unresolved. The primary detector remains the better-fitting bounded-gap model.
 - Matching rules and rule trials are publicly readable and maintained by the curator. The app does not execute remotely supplied regular expressions. New report submissions are separate from controlled trials; add curated tests to the rule-test table after reviewing them.
 - No raw reference sentences or game assets are included in this public release.
 
