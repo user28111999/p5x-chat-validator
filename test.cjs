@@ -106,6 +106,11 @@ msg('sugar');
 assert.equal(val('status-title'), 'Reported accepted');
 msg('sssssssssseeeeeeggggggeeeeeeeaaaaa');
 assert.equal(val('status-title'), 'Reported accepted');
+// Regression: the peer meant the full A-Z alphabet, not exclusion of A/Z.
+assert.equal(run('SEGA_MODELS.at(-1)[0]'), 'Provisional classes A–Z · not S · not S/E');
+assert.equal(run('modelScores().at(-1).correct'), 10);
+assert.equal(run('modelScores().at(-1).clean'), 9);
+assert.equal(run('modelScores()[6].correct'), 12);
 console.log('Model agreement:', run('JSON.stringify(modelScores().map(m=>m.correct))'));
 console.log('Without confounds:', run('JSON.stringify(modelScores().map(m=>m.clean))'));
 msg('see green apple');
